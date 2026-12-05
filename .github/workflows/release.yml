@@ -1,6 +1,6 @@
 name: Release
 
-# Ein Versions-Tag wie "v0.4" erzeugt ein GitHub Release mit der ZIP-Datei der Erweiterung.
+# Ein Versions-Tag wie "v0.4" erzeugt ein GitHub Release mit den ZIP-Dateien für Chrome und Firefox.
 # Die Release-Notes kommen aus dem passenden Abschnitt in CHANGELOG.md.
 on:
   push:
@@ -58,5 +58,7 @@ jobs:
         with:
           name: Version ${{ steps.version.outputs.version }}
           body_path: release-notes.md
-          files: releases/mapillary_image_id_copier_addon-v${{ steps.version.outputs.version }}.zip
+          files: |
+            releases/mapillary_image_id_copier_addon-v${{ steps.version.outputs.version }}.zip
+            releases/mapillary_image_id_copier_addon-v${{ steps.version.outputs.version }}-firefox.zip
           fail_on_unmatched_files: true

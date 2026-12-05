@@ -1,6 +1,6 @@
 # Mapillary Traffic Sign & Image ID Copier
 
-Chrome-Erweiterung für OSM-Mapper\*innen: Ein Klick kopiert die Bild-ID und die erkannten Verkehrszeichen des aktuellen Mapillary-Bildes als fertige OSM-Tags.
+Browser-Erweiterung für Chrome und Firefox, gedacht für OSM-Mapper\*innen: Ein Klick kopiert die Bild-ID und die erkannten Verkehrszeichen des aktuellen Mapillary-Bildes als fertige OSM-Tags.
 
 ![Popup der Erweiterung über einem Mapillary-Bild: Zeichen DE:240 erkannt und als OSM-Tags kopiert](docs/screenshot.jpg)
 
@@ -15,7 +15,8 @@ traffic_sign:direction=forward
 ## Installation
 
 - **[Chrome Web Store](https://chromewebstore.google.com/detail/mapillary-traffic-sign-im/eagencdgcmgechomeedlbkhfcihdjhdg)** (empfohlen, Updates kommen automatisch)
-- **ZIP:** aus dem [neuesten Release](https://github.com/vizsim/mapillary_image_id_copier_addon/releases/latest) herunterladen und entpacken, in `chrome://extensions/` den Entwicklermodus einschalten und „Entpackte Erweiterung laden“ wählen.
+- **ZIP für Chrome:** aus dem [neuesten Release](https://github.com/vizsim/mapillary_image_id_copier_addon/releases/latest) herunterladen und entpacken, in `chrome://extensions/` den Entwicklermodus einschalten und „Entpackte Erweiterung laden“ wählen.
+- **Firefox (ab Version 140):** das ZIP mit `-firefox` im Namen aus dem [neuesten Release](https://github.com/vizsim/mapillary_image_id_copier_addon/releases/latest) herunterladen und in `about:debugging#/runtime/this-firefox` mit „Temporäres Add-on laden“ öffnen. So geladen bleibt es nur bis zum Neustart von Firefox.
 
 ## Verwendung
 
@@ -68,12 +69,15 @@ Alle Pakete sind standardmäßig aktiv. In den Einstellungen kannst du Pakete un
 
 - `activeTab` und `scripting`: die Mapillary-Seite lesen, wenn du auf das Icon klickst
 - `storage`: Einstellungen und eigene Zuordnungen speichern
+- `clipboardWrite` (nur Firefox): in die Zwischenablage kopieren, sobald die Erkennung fertig ist
 
 Alles passiert lokal im Browser. Die Erweiterung lädt nur die öffentlichen Sprite-Dateien von Mapillary (Zeichen-Index und Icons), also dieselben Dateien, die auch die Mapillary-Seite lädt.
 
 ## Entwicklung
 
 Den Projektordner in `chrome://extensions/` als entpackte Erweiterung laden und nach Änderungen auf ⟳ klicken. Tests laufen mit `node --test` (Node 22), Releases beschreibt [RELEASE.md](RELEASE.md).
+
+Für Firefox erzeugt [scripts/firefox-manifest.mjs](scripts/firefox-manifest.mjs) beim Build ein eigenes Manifest. Deshalb in Firefox nicht den Projektordner laden, sondern mit `./build-release.sh` bauen und das ZIP mit `-firefox` im Namen in `about:debugging#/runtime/this-firefox` laden. `npx web-ext lint --source-dir <entpacktes ZIP>` prüft das Paket wie addons.mozilla.org.
 
 Mapillary zeigt Verkehrszeichen als Ausschnitte (CSS `clip`) aus einem Sprite-Sheet. Die Erweiterung ordnet jede Position über `mapillary_sprites.json` einem Mapillary-Namen zu (z. B. `regulatory--bicycles-only--g1`) und diesen über den Katalog in [lib/catalog.js](lib/catalog.js) einem OSM-Code. Deshalb übersteht die Erkennung Umbauten am Sprite-Sheet. Zur Fehlersuche im Popup rechtsklicken und „Untersuchen“ wählen.
 

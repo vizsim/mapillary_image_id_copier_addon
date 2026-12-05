@@ -5,6 +5,14 @@ Alle bemerkenswerten Änderungen an diesem Projekt werden in dieser Datei dokume
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.6] - 2026-12-05
+
+### Hinzugefügt
+- Firefox-Version (ab Firefox 140): Das Release enthält zusätzlich ein ZIP mit `-firefox` im Namen. Das Chrome-Paket bleibt unverändert.
+
+### Technisch
+- `build-release.sh` baut beide ZIPs. Das Firefox-Manifest erzeugt `scripts/firefox-manifest.mjs` aus `manifest.json`: Es ergänzt die Add-on-ID, die Angabe „keine Datensammlung“, `options_ui` statt `options_page` und `clipboardWrite`. Ohne diese Berechtigung lässt Firefox das Popup nicht kopieren, weil es erst nach der Erkennung schreibt.
+
 ## [0.5.2] - 2026-11-14
 
 ### Behoben
